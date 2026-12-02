@@ -5,7 +5,7 @@ import org.example.model.MyShape;
 
 import java.awt.Point;
 
-public class ActionDraw extends Action {
+public class ActionDraw extends Action implements Cloneable {
     private final Model model;
     private MyShape shape;
 
@@ -50,4 +50,8 @@ public class ActionDraw extends Action {
         model.removeShape(shape);
     }
 
+    @Override
+    public ActionDraw clone() {
+        return (ActionDraw) super.clone();
+    }
 }

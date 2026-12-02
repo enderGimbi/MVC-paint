@@ -7,7 +7,6 @@ import tools.jackson.databind.json.JsonMapper;
 import javax.swing.*;
 import java.awt.*;
 import java.io.*;
-import java.nio.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -25,24 +24,25 @@ public class SaveToFileUtil {
         this.parent = parent;
     }
 
-    private boolean chooseFile(boolean saveDialog){
+    private boolean isNotSelectedFile(boolean saveDialog) {
         JFileChooser chooser = new JFileChooser(file.toFile());
         int result = saveDialog
                 ? chooser.showSaveDialog(parent)
                 : chooser.showOpenDialog(parent);
-        if(result!=JFileChooser.APPROVE_OPTION){
-            return false;
+        if (result != JFileChooser.APPROVE_OPTION) {
+            return true;
         }
         Path selected = chooser.getSelectedFile().toPath();
-        if(saveDialog && !selected.toString().endsWith(".json")){
-            selected = Path.of(selected+".json");
-        };
+        if (saveDialog && !selected.toString().endsWith(".json")) {
+            selected = Path.of(selected + ".json");
+        }
+        ;
         this.file = selected;
-        return true;
+        return false;
     }
 
     public void save() {
-        if(!chooseFile(true)){
+        if (isNotSelectedFile(true)) {
             return;
         }
         JsonMapper mapper = JsonMapper.builder().build();
@@ -59,7 +59,7 @@ public class SaveToFileUtil {
     }
 
     public void load() {
-        if(!chooseFile(false)){
+        if (isNotSelectedFile(false)) {
             return;
         }
         if (!Files.exists(file))

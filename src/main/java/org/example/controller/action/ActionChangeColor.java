@@ -4,7 +4,7 @@ import org.example.model.Model;
 
 import java.awt.*;
 
-public class ActionChangeColor extends Action{
+public class ActionChangeColor extends Action implements Cloneable{
     private final Model model;
     private final Color newColor;
     private Color oldColor;
@@ -23,5 +23,10 @@ public class ActionChangeColor extends Action{
     @Override
     public void unexecute() {
         model.changeColor(oldColor);
+    }
+
+    @Override
+    public ActionChangeColor clone() {
+        return (ActionChangeColor) super.clone();
     }
 }

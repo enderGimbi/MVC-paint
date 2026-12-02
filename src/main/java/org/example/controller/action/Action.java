@@ -10,6 +10,7 @@ public abstract class Action implements Cloneable {
     protected Point2D pressedPoint;
     protected Point2D releasedPoint;
 
+
     public void mousePressed(Point point){};
 
     public void mouseDragged(Point point){};

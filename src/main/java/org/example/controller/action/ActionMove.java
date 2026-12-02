@@ -5,11 +5,11 @@ import org.example.model.MyShape;
 
 import java.awt.*;
 
-public class ActionMove extends Action {
+public class ActionMove extends Action implements Cloneable {
     private final Model model;
     private MyShape currentShape;
-    private int totalDx = 0;
-    private int totalDy = 0;
+    private double totalDx = 0;
+    private double totalDy = 0;
 
     public ActionMove(Model model) {
         this.model = model;
@@ -17,16 +17,16 @@ public class ActionMove extends Action {
 
     public void moveShape(Point point) {
         if (pressedPoint != null && currentShape != null) {
-            int dx = (int) (point.x - pressedPoint.getX());
-            int dy = (int) (point.y - pressedPoint.getY());
+            double dx = point.x - pressedPoint.getX();
+            double dy = point.y - pressedPoint.getY();
 
             totalDx += dx;
             totalDy += dy;
 
             Point firstPoint = new Point((int) currentShape.getFirstPoint().getX(), (int) currentShape.getFirstPoint().getY());
             Point secondPoint = new Point((int) currentShape.getSecondPoint().getX(), (int) currentShape.getSecondPoint().getY());
-            firstPoint.translate(dx, dy);
-            secondPoint.translate(dx, dy);
+            firstPoint.translate((int) dx, (int) dy);
+            secondPoint.translate((int) dx, (int) dy);
 
             currentShape.setFrame(firstPoint, secondPoint);
             pressedPoint = point;
@@ -52,18 +52,7 @@ public class ActionMove extends Action {
         if (shape == null || point == null) {
             return false;
         }
-
-        boolean checkX = shape.getFirstPoint().getX() < point.x
-                && shape.getSecondPoint().getX() > point.x
-                ||
-                shape.getFirstPoint().getX() > point.x
-                        && shape.getSecondPoint().getX() < point.x;
-        boolean checkY = shape.getFirstPoint().getY() < point.y
-                && shape.getSecondPoint().getY() > point.y
-                ||
-                shape.getFirstPoint().getY() > point.y
-                        && shape.getSecondPoint().getY() < point.y;
-        return checkY && checkX;
+        return shape.getShape().contains(point);
     }
 
     @Override
@@ -79,7 +68,7 @@ public class ActionMove extends Action {
     @Override
     public void execute() {
         if (currentShape != null) {
-            shiftShape(totalDx, totalDy);
+            shiftShape((int) totalDx, (int) totalDy);
         }
         model.notifyObservers();
     }
@@ -87,7 +76,7 @@ public class ActionMove extends Action {
     @Override
     public void unexecute() {
         if (currentShape != null) {
-            shiftShape(-totalDx, -totalDy);
+            shiftShape((int) -totalDx, (int) -totalDy);
         }
         model.notifyObservers();
     }
@@ -100,4 +89,8 @@ public class ActionMove extends Action {
         currentShape.setFrame(firstPoint, seconfPoint);
     }
 
+    @Override
+    public ActionMove clone() {
+        return (ActionMove) super.clone();
+    }
 }

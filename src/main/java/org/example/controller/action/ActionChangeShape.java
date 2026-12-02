@@ -3,7 +3,7 @@ package org.example.controller.action;
 import org.example.model.Model;
 import org.example.model.factory.ShapeType;
 
-public class ActionChangeShape extends Action{
+public class ActionChangeShape extends Action implements Cloneable{
     private final Model model;
     private final ShapeType newType;
     private ShapeType oldType;
@@ -22,5 +22,10 @@ public class ActionChangeShape extends Action{
     @Override
     public void unexecute() {
         model.changeShape(oldType);
+    }
+
+    @Override
+    public ActionChangeShape clone() {
+        return (ActionChangeShape) super.clone();
     }
 }
